@@ -1,50 +1,70 @@
-# Welcome to your Expo app 👋
+# ⚡ Expo Router + NativeWind Setup
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Bu loyiha **Expo Router** va **NativeWind (TailwindCSS)** asosida qurilgan modern React Native app.
 
-## Get started
+---
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## 🚀 Boshlang‘ich o‘rnatish
 
 ```bash
-npm run reset-project
-```
+npx create-expo-app myApp
+cd myApp
+npm install expo-router@latest babel-preset-expo@latest
+npx expo install nativewind tailwindcss react-native-reanimated react-native-safe-area-context
+⚙️ babel.config.js
+js
+Copy code
+module.exports = function (api) {
+  api.cache(true);
+  return {
+    presets: ['babel-preset-expo'],
+    plugins: [require.resolve('expo-router/babel')],
+  };
+};
+🔧 metro.config.js
+js
+Copy code
+const { getDefaultConfig } = require('expo/metro-config');
+const { withNativeWind } = require('nativewind/metro');
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+const config = getDefaultConfig(__dirname);
 
-## Learn more
+module.exports = withNativeWind(config, { input: './global.css' });
+🎨 tailwind.config.js
+js
+Copy code
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./app/**/*.{js,jsx,ts,tsx}', './components/**/*.{js,jsx,ts,tsx}'],
+  presets: [require('nativewind/preset')],
+  theme: { extend: {} },
+  plugins: [],
+};
+🧩 global.css
+css
+Copy code
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+💻 Namuna sahifa (app/index.js)
+jsx
+Copy code
+import { Text, View } from 'react-native';
 
-To learn more about developing your project with Expo, look at the following resources:
+export default function Page() {
+  return (
+    <View className="flex-1 items-center justify-center bg-black">
+      <Text className="text-white text-2xl font-bold">Hello, NativeWind 🌪️</Text>
+    </View>
+  );
+}
+▶️ Loyihani ishga tushirish
+bash
+Copy code
+npx expo start -c
+🪄 Natija
+Agar hammasi to‘g‘ri bo‘lsa, qora fonli sahifada oq “Hello, NativeWind 🌪️” yozuvi chiqadi.
+Bu degani — setup muvaffaqiyatli yakunlandi ✅
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Made with ❤️ by boburov shukurullo
+Copy code
